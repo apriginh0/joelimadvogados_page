@@ -1,11 +1,8 @@
-"use client";
-
 import PuzzleHero from "@/components/PuzzleHero";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
 import { MessageCircle, Instagram, ArrowRight, ShieldCheck, Scale } from "lucide-react";
-import { motion } from "framer-motion";
 import { SITE_DATA } from "@/content/siteData";
 import InstagramHighlights from "@/components/InstagramHighlights";
 
@@ -29,17 +26,15 @@ export default function Home() {
         <div className="absolute bottom-20 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-[100px] -z-10" />
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-10"
-          >
+          <div className="space-y-10">
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <span className="p-2 bg-primary/10 rounded-lg text-primary"><Scale size={20} /></span>
-                <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs">{hero.tag}</span>
+                <span className="p-2 bg-primary/10 rounded-lg text-primary">
+                  <Scale size={20} />
+                </span>
+                <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs">
+                  {hero.tag}
+                </span>
               </div>
               <h2 className="text-4xl md:text-6xl font-extralight text-secondary leading-[1.1]">
                 {hero.title[0]} <br />
@@ -58,39 +53,27 @@ export default function Home() {
               <p className="text-xl font-medium text-gray-800 leading-snug relative z-10">
                 {/* Manual tag splitting for highlighting */}
                 {hero.highlight.split("direito imediato")[0]}
-                <strong className='text-primary underline decoration-primary/30 underline-offset-4'>direito imediato</strong>
+                <strong className="text-primary underline decoration-primary/30 underline-offset-4">
+                  direito imediato
+                </strong>
                 {hero.highlight.split("direito imediato")[1]}
               </p>
-              <p className="text-sm opacity-70 leading-relaxed">
-                {hero.highlightSub}
-              </p>
+              <p className="text-sm opacity-70 leading-relaxed">{hero.highlightSub}</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <Button
-                href={SITE_DATA.contacts.whatsappLink}
-                variant="primary"
-              >
+              <Button href={SITE_DATA.contacts.whatsappLink} variant="primary">
                 <MessageCircle size={18} />
                 Consultoria via WhatsApp
               </Button>
-              <Button
-                href={SITE_DATA.links.contact}
-                variant="outline"
-              >
+              <Button href={SITE_DATA.links.contact} variant="outline">
                 Ver Canais de Contato
                 <ArrowRight size={18} />
               </Button>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="relative flex justify-center"
-          >
+          <div className="relative flex justify-center">
             {/* Phone Frame Mockup */}
             <div className="relative aspect-[9/16] w-full max-w-[340px] bg-neutral-900 rounded-[3rem] overflow-hidden shadow-[0_40px_80px_rgba(30,58,138,0.25)] border-[12px] border-white ring-1 ring-gray-200 group">
               <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black flex flex-col items-center justify-center text-brand-white p-6 text-center space-y-6">
@@ -99,12 +82,17 @@ export default function Home() {
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary">{SITE_DATA.contacts.instagram}</p>
-                  <h3 className="text-2xl font-light">Entenda seus <br /> <span className="font-bold text-white">Direitos</span></h3>
+                  <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary">
+                    {SITE_DATA.contacts.instagram}
+                  </p>
+                  <h3 className="text-2xl font-light">
+                    Entenda seus <br /> <span className="font-bold text-white">Direitos</span>
+                  </h3>
                 </div>
 
                 <p className="text-xs opacity-60 max-w-[200px] leading-relaxed">
-                  Assista aos nossos vídeos explicativos e fique por dentro das atualizações previdenciárias.
+                  Assista aos nossos vídeos explicativos e fique por dentro das atualizações
+                  previdenciárias.
                 </p>
 
                 <Button
@@ -133,7 +121,7 @@ export default function Home() {
               className="bottom-32 -left-4 md:-left-10"
               color="blue"
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -143,17 +131,28 @@ export default function Home() {
   );
 }
 
-function FloatingBadge({ icon, title, status, className, color }: { icon: React.ReactNode, title: string, status: string, className: string, color: 'green' | 'blue' }) {
+function FloatingBadge({
+  icon,
+  title,
+  status,
+  className,
+  color,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  status: string;
+  className: string;
+  color: "green" | "blue";
+}) {
   const colors = {
     green: "bg-green-100 text-green-600",
-    blue: "bg-blue-100 text-blue-600"
+    blue: "bg-blue-100 text-blue-600",
   };
 
   return (
-    <motion.div
-      animate={{ y: [0, color === 'green' ? -10 : 10, 0] }}
-      transition={{ duration: color === 'green' ? 4 : 5, repeat: Infinity, ease: "easeInOut", delay: color === 'green' ? 0 : 1 }}
-      className={`absolute bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-100 z-20 ${className}`}
+    <div
+      style={{ animationDelay: color === "green" ? "0s" : "1s" }}
+      className={`absolute bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-100 z-20 animate-float-slow ${className}`}
     >
       <div className={`w-10 h-10 rounded-full flex items-center justify-center ${colors[color]}`}>
         {icon}
@@ -162,6 +161,6 @@ function FloatingBadge({ icon, title, status, className, color }: { icon: React.
         <p className="text-xs font-bold text-gray-800">{title}</p>
         <p className="text-[10px] text-gray-500">{status}</p>
       </div>
-    </motion.div>
+    </div>
   );
 }
