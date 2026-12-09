@@ -18,12 +18,21 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Joel Lima Advocacia | Direito Civil e Previdenciário",
-  description: "Escritório de advocacia especializado em Direito Civil e Previdenciário. Atendimento humanizado e estratégico para garantir seus direitos.",
-  keywords: ["advogado civil", "advogado previdenciário", "aposentadoria", "indenização", "joel lima", "advocacia"],
+  description:
+    "Escritório de advocacia especializado em Direito Civil e Previdenciário. Atendimento humanizado e estratégico para garantir seus direitos.",
+  keywords: [
+    "advogado civil",
+    "advogado previdenciário",
+    "aposentadoria",
+    "indenização",
+    "joel lima",
+    "advocacia",
+  ],
   authors: [{ name: "Joel Lima" }],
   openGraph: {
     title: "Joel Lima Advocacia | Excelência Jurídica",
-    description: "Recupere seus direitos com especialistas em Direito Civil e Previdenciário. Agende sua consulta.",
+    description:
+      "Recupere seus direitos com especialistas em Direito Civil e Previdenciário. Agende sua consulta.",
     url: "https://joellima.adv.br",
     siteName: "Joel Lima Advocacia",
     locale: "pt_BR",
@@ -37,45 +46,39 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-  }
+  },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  "name": "Joel Lima Advocacia",
-  "image": "https://joellima.adv.br/images/meia_logo1.1.jpg",
-  "description": "Escritório de advocacia especializado em Direito Civil e Previdenciário.",
-  "address": {
+  name: "Joel Lima Advocacia",
+  image: "https://joellima.adv.br/images/meia_logo1.1.jpg",
+  description: "Escritório de advocacia especializado em Direito Civil e Previdenciário.",
+  address: {
     "@type": "PostalAddress",
-    "streetAddress": "Rua Exemplo de Endereço, 123",
-    "addressLocality": "Sua Cidade",
-    "addressRegion": "UF",
-    "postalCode": "00000-000",
-    "addressCountry": "BR"
+    streetAddress: "Rua Exemplo de Endereço, 123",
+    addressLocality: "Sua Cidade",
+    addressRegion: "UF",
+    postalCode: "00000-000",
+    addressCountry: "BR",
   },
-  "geo": {
+  geo: {
     "@type": "GeoCoordinates",
-    "latitude": -23.550520,
-    "longitude": -46.633308
+    latitude: -23.55052,
+    longitude: -46.633308,
   },
-  "url": "https://joellima.adv.br",
-  "telephone": "+5511999999999",
-  "openingHoursSpecification": [
+  url: "https://joellima.adv.br",
+  telephone: "+5511999999999",
+  openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ],
-      "opens": "09:00",
-      "closes": "18:00"
-    }
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
   ],
-  "priceRange": "$$"
+  priceRange: "$$",
 };
 
 export default function RootLayout({
