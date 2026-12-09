@@ -1,10 +1,17 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { Scale, Target, MapPin } from "lucide-react";
 import { SITE_DATA } from "@/content/siteData";
+
+export const metadata: Metadata = {
+  title: "Quem Somos",
+  description: `Conheça a trajetória, valores e atuação de ${SITE_DATA.office.fullName} (${SITE_DATA.office.oab}) em Direito Previdenciário e Direito Civil.`,
+  alternates: {
+    canonical: "/quem-somos",
+  },
+};
 
 export default function QuemSomos() {
   const { office, links } = SITE_DATA;
@@ -13,84 +20,83 @@ export default function QuemSomos() {
     <main className="min-h-screen bg-neutral-50 flex flex-col font-sans">
       <Navbar />
 
-      <div className="flex-grow py-24 px-6 md:px-12">
+      <div className="flex-grow py-20 md:py-24 px-6 md:px-12">
         <div className="max-w-4xl mx-auto space-y-16">
           <header className="text-center space-y-6">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="inline-block px-4 py-1.5 bg-primary/10 rounded-full border border-primary/20"
-            >
+            <div className="inline-block px-4 py-1.5 bg-primary/10 rounded-full border border-primary/20 animate-fade-slide-up">
               <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary">
-                Nossa História
+                Nossa História • {office.oab}
               </span>
-            </motion.div>
+            </div>
             <h1 className="text-4xl md:text-6xl font-extralight text-secondary uppercase tracking-tighter">
-              {office.name.split(" ")[0]} {office.name.split(" ")[1]}{" "}
-              <span className="font-bold">{office.name.split(" ")[2]}</span>
+              {office.brandParts.prefix}{" "}
+              <span className="font-bold">{office.brandParts.highlight}</span>
             </h1>
-            <div className="w-24 h-1.5 bg-primary mx-auto"></div>
+            <div className="w-24 h-1.5 bg-primary mx-auto" />
           </header>
 
           <section className="space-y-8 text-gray-700 leading-relaxed text-lg">
             <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
               O escritório nasceu do propósito de oferecer uma advocacia humanizada, técnica e
-              estratégica. Fundado por Joel Lima, profissional com sólida experiência em{" "}
-              {office.specialties.join(" e ")}, nosso escritório se destaca pelo compromisso
-              inabalável com a ética e os resultados de nossos clientes.
+              criteriosa. Fundado por <strong>{office.lawyerName}</strong> ({office.oab}),
+              profissional com atuação dedicada em {office.specialties.join(" e ")}, nosso trabalho
+              é pautado pela ética, clareza na orientação e compromisso com a segurança jurídica de
+              cada cliente.
             </p>
 
             <div className="grid md:grid-cols-2 gap-8 my-16">
               <div className="group p-10 rounded-[2rem] bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500">
                 <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
-                  ⚖️
+                  <Scale size={24} />
                 </div>
-                <h3 className="font-bold text-secondary text-2xl mb-4 group-hover:text-primary transition-colors">
+                <h2 className="font-bold text-secondary text-2xl mb-4 group-hover:text-primary transition-colors">
                   Nossa Missão
-                </h3>
-                <p className="text-sm opacity-80 leading-relaxed italic">
-                  &ldquo;Defender os direitos dos cidadãos com agilidade e transparência, garantindo
-                  que a justiça seja acessível e compreensível para todos.&rdquo;
+                </h2>
+                <p className="text-sm text-gray-600 leading-relaxed italic">
+                  &ldquo;Orientar e defender os direitos dos cidadãos com rigor técnico e
+                  transparência, tornando a informação jurídica clara e compreensível em todas as
+                  etapas do atendimento.&rdquo;
                 </p>
               </div>
-              <div className="group p-10 rounded-[2rem] bg-secondary text-white shadow-xl hover:-translate-y-2 transition-all duration-500">
-                <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-6 text-white">
-                  🎯
+
+              <div className="group p-10 rounded-[2rem] bg-secondary text-white shadow-xl hover:-translate-y-1 transition-all duration-500">
+                <div className="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mb-6 text-white">
+                  <Target size={24} />
                 </div>
-                <h3 className="font-bold text-white text-2xl mb-4 group-hover:text-primary transition-colors">
-                  Nossa Visão
-                </h3>
-                <p className="text-sm opacity-80 leading-relaxed">
-                  Ser referência regional em soluções jurídicas preventivas e contenciosas,
-                  pautando-se sempre pela inovação e excelência no atendimento personalizado.
+                <h2 className="font-bold text-white text-2xl mb-4">Nossa Visão</h2>
+                <p className="text-sm text-white/80 leading-relaxed">
+                  Consolidar-se como referência em advocacia consultiva e contenciosa no Sertão de
+                  Pernambuco e em atendimentos digitais, aliando tradição ética e atualização
+                  constante.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-8 bg-white p-12 rounded-[2.5rem] border border-gray-100 shadow-sm">
+            <div className="space-y-6 bg-white p-10 md:p-12 rounded-[2.5rem] border border-gray-100 shadow-sm">
               <h2 className="text-3xl font-bold text-secondary flex items-center gap-4">
-                <span className="w-1.5 h-8 bg-primary block"></span>
-                Experiência Comprovada
+                <span className="w-1.5 h-8 bg-primary block" />
+                Atuação Técnica e Presença Regional
               </h2>
-              <p className="opacity-90">
-                Com anos de atuação dedicada, nossa equipe possui profundo conhecimento das nuances
-                do sistema jurídico brasileiro. No campo{" "}
-                <strong className="text-primary tracking-wide">
-                  {office.specialties[1].split(" ")[1]}
-                </strong>
-                , auxiliamos centenas de segurados a conquistarem seus direitos de forma digna.
+              <p className="text-gray-600 text-base leading-relaxed">
+                No <strong className="text-primary">{office.specialties[0]}</strong>, realizamos a
+                análise minuciosa do histórico contributivo, requerimentos administrativos junto ao
+                INSS, planejamento previdenciário e acompanhamento judicial.
               </p>
-              <p className="opacity-90">
-                No <strong className="text-primary tracking-wide">{office.specialties[0]}</strong>,
-                atuamos com maestria em contratos complexos, responsabilidade civil e soluções
-                extrajudiciais que visam economia e rapidez para nossos parceiros.
+              <p className="text-gray-600 text-base leading-relaxed">
+                No <strong className="text-primary">{office.specialties[1]}</strong>, atuamos na
+                prevenção e resolução de conflitos contratuais, responsabilidade civil, obrigações e
+                planejamento sucessório familiar.
               </p>
+              <div className="pt-4 border-t border-gray-100 flex items-center gap-3 text-sm text-gray-500">
+                <MapPin size={18} className="text-primary shrink-0" />
+                <span>Sede presencial: {office.address.full}</span>
+              </div>
             </div>
           </section>
 
-          <div className="text-center pt-8">
+          <div className="text-center pt-4">
             <Button href={links.contact} variant="primary" className="rounded-full px-12 py-5">
-              Falar com a Equipe
+              Entrar em Contato com o Escritório
             </Button>
           </div>
         </div>

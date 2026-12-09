@@ -3,10 +3,10 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   date: string;
+  publishedAt: string;
   readTime: string;
   category: string;
-  image: string;
-  content: string; // Em um cenário real, isso seria MDX ou HTML
+  content: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -14,55 +14,55 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "revisao-da-vida-toda-2026",
     title: "Revisão da Vida Toda: O que mudou em 2026?",
     excerpt:
-      "Entenda as novas diretrizes do STF e como elas impactam o cálculo da sua aposentadoria neste ano.",
+      "Entenda as diretrizes atuais dos tribunais superiores e como elas impactam a análise de cálculo de aposentadorias.",
     date: "12 Mar, 2026",
+    publishedAt: "2026-03-12",
     readTime: "5 min",
     category: "Direito Previdenciário",
-    image: "/images/blog/revisao.jpg", // Placeholder
     content: `
-      <p>A "Revisão da Vida Toda" continua sendo um dos temas mais debatidos no Direito Previdenciário. Em 2026, novas diretrizes foram estabelecidas para garantir que os segurados que contribuíram com valores maiores antes de 1994 não sejam prejudicados.</p>
-      <h3>Quem tem direito?</h3>
-      <p>Em tese, trabalhadores que se aposentaram nos últimos 10 anos e possuíam salários de contribuição mais altos antes do Plano Real.</p>
-      <h3>Como solicitar?</h3>
-      <p>É imprescindível realizar um cálculo prévio com um advogado especialista. Nem sempre a revisão é vantajosa. Em alguns casos, o valor do benefício pode até diminuir se não for calculado corretamente.</p>
-      <p>Entre em contato conosco para uma análise detalhada do seu caso.</p>
+      <p>A "Revisão da Vida Toda" continua sendo um dos temas mais debatidos no Direito Previdenciário. A discussão envolve a possibilidade de considerar contribuições anteriores a julho de 1994 no cálculo do benefício, conforme o entendimento firmado pelos tribunais superiores.</p>
+      <h3>Quando a análise é indicada?</h3>
+      <p>Em regra, o estudo técnico é relevante para segurados que possuíam salários de contribuição expressivos antes do Plano Real e cujos benefícios se enquadram nas regras de transição aplicáveis, observados os prazos decadenciais.</p>
+      <h3>Importância do cálculo prévio</h3>
+      <p>É indispensável realizar um cálculo previdenciário detalhado antes de qualquer medida administrativa ou judicial. Nem toda revisão resulta em acréscimo: em determinados cenários, a inclusão de períodos antigos pode reduzir a média contributiva.</p>
+      <p>Procure orientação jurídica especializada para avaliar a viabilidade técnica do seu histórico contributivo.</p>
     `,
   },
   {
     slug: "planejamento-sucessorio-familiar",
-    title: "Planejamento Sucessório: Como evitar brigas e impostos excessivos",
+    title: "Planejamento Sucessório: Organização patrimonial e prevenção de litígios",
     excerpt:
-      "Proteja o patrimônio da sua família e garanta uma transição tranquila com estratégias jurídicas inteligentes.",
+      "Conheça os instrumentos jurídicos disponíveis para organizar a sucessão familiar com segurança e previsibilidade.",
     date: "05 Fev, 2026",
+    publishedAt: "2026-02-05",
     readTime: "7 min",
     category: "Direito Civil",
-    image: "/images/blog/sucessao.jpg", // Placeholder
     content: `
-      <p>Muitas famílias brasileiras enfrentam processos de inventário longos e custosos. O planejamento sucessório surge como uma alternativa para organizar a transferência de bens ainda em vida.</p>
-      <h3>Ferramentas principais</h3>
+      <p>Muitas famílias brasileiras enfrentam processos de inventário longos e onerosos por ausência de organização prévia. O planejamento sucessório reúne instrumentos lícitos do Direito Civil para estruturar a transmissão patrimonial ainda em vida.</p>
+      <h3>Instrumentos jurídicos habituais</h3>
       <ul>
-        <li><strong>Doação com reserva de usufruto:</strong> Garante que os pais continuem usando os bens enquanto viverem.</li>
-        <li><strong>Holdings Familiares:</strong> Estruturas empresariais para gestão de patrimônio com menor carga tributária.</li>
-        <li><strong>Testamentos:</strong> Para garantir que a vontade do testador seja respeitada nos limites da lei.</li>
+        <li><strong>Doação com reserva de usufruto:</strong> Permite organizar a titularidade dos bens preservando o uso e os frutos pelos doadores.</li>
+        <li><strong>Estruturas societárias patrimoniais:</strong> Adequadas a determinados perfis familiares para governança e administração de bens.</li>
+        <li><strong>Testamento:</strong> Garante que a vontade do titular seja formalizada dentro dos limites da legítima prevista no Código Civil.</li>
       </ul>
-      <p>Não deixe para resolver questões patrimoniais apenas no momento de dor. Planeje agora.</p>
+      <p>Cada estrutura familiar possui particularidades fiscais e civis que exigem análise individualizada.</p>
     `,
   },
   {
     slug: "auxilio-doenca-novas-regras",
-    title: "Auxílio-Doença: Novas regras para perícia médica",
+    title: "Benefício por Incapacidade Temporária: Cuidados na análise documental",
     excerpt:
-      "Saiba como agilizar seu benefício por incapacidade com o novo sistema de documentação online.",
+      "Saiba quais informações médicas e documentais são exigidas pelo INSS nos requerimentos via Atestmed e perícia presencial.",
     date: "20 Jan, 2026",
+    publishedAt: "2026-01-20",
     readTime: "4 min",
     category: "Direito Previdenciário",
-    image: "/images/blog/auxilio.jpg", // Placeholder
     content: `
-      <p>O INSS modernizou o processo de concessão do Auxílio-Doença (agora Benefício por Incapacidade Temporária). A análise documental, conhecida como Atestmed, foi ampliada.</p>
+      <p>O INSS consolidou a análise documental remota (Atestmed) para pedidos de Benefício por Incapacidade Temporária (antigo auxílio-doença), coexistindo com a perícia médica presencial quando necessária.</p>
       <h3>O que é o Atestmed?</h3>
-      <p>É a possibilidade de concessão do benefício apenas com a análise de documentos médicos e odontológicos, sem a necessidade de perícia presencial, para afastamentos de até 180 dias.</p>
-      <h3>Cuidados com o Laudo</h3>
-      <p>Para ser aceito, o laudo deve conter CID, tempo estimado de repouso, assinatura e carimbo do médico, além de estar legível e sem rasuras.</p>
+      <p>Trata-se do procedimento de avaliação por meio do envio digital de atestados e relatórios médicos ou odontológicos pelo Meu INSS, dispensando a perícia presencial dentro dos limites regulamentares vigentes.</p>
+      <h3>Requisitos essenciais do documento médico</h3>
+      <p>Para evitar indeferimentos por falha formal, o relatório deve estar legível, sem rasuras, contendo identificação completa do paciente, data de emissão, diagnóstico (CID ou descrição clínica), prazo estimado de afastamento, assinatura e registro profissional (CRM/CRO).</p>
     `,
   },
 ];

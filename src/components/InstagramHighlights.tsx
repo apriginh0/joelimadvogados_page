@@ -1,12 +1,48 @@
-import { Instagram, Play } from "lucide-react";
+"use client";
 
-const REELS = [
-  { id: "1", url: "https://www.instagram.com/reel/example1/" },
-  { id: "2", url: "https://www.instagram.com/reel/example2/" },
-  { id: "3", url: "https://www.instagram.com/reel/example3/" },
-];
+import { useEffect } from "react";
+import { Instagram, ExternalLink } from "lucide-react";
+import { SITE_DATA } from "@/content/siteData";
+import Button from "@/components/ui/Button";
+
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds: {
+        process: () => void;
+      };
+    };
+  }
+}
 
 export default function InstagramHighlights() {
+  const reels = SITE_DATA.instagramReels;
+
+  useEffect(() => {
+    if (reels.length === 0) return;
+
+    const processEmbeds = () => {
+      window.instgrm?.Embeds.process();
+    };
+
+    if (!window.instgrm) {
+      const existingScript = document.getElementById("instagram-embed-script");
+      if (!existingScript) {
+        const script = document.createElement("script");
+        script.id = "instagram-embed-script";
+        script.src = "https://www.instagram.com/embed.js";
+        script.async = true;
+        script.onload = processEmbeds;
+        document.body.appendChild(script);
+      }
+    } else {
+      processEmbeds();
+    }
+
+    const timer = window.setTimeout(processEmbeds, 1000);
+    return () => window.clearTimeout(timer);
+  }, [reels.length]);
+
   return (
     <section className="py-24 px-6 md:px-12 bg-white">
       <div className="max-w-7xl mx-auto space-y-12">
@@ -26,44 +62,53 @@ export default function InstagramHighlights() {
           </p>
         </header>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {REELS.map((reel) => (
-            <div
-              key={reel.id}
-              className="aspect-[9/16] bg-neutral-100 rounded-[2rem] overflow-hidden relative group border border-gray-100 shadow-sm hover:shadow-xl transition-all"
-            >
-              {/* Overlay with Play Button - Placeholder for real embed */}
-              <div className="absolute inset-0 bg-secondary/10 flex flex-col items-center justify-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Play size={32} className="text-white fill-white" />
+        {reels.length > 0 ? (
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {reels.map((reel) => (
+              <div
+                key={reel.id}
+                className="bg-white rounded-[2.5rem] overflow-hidden flex flex-col justify-between shadow-[0_30px_60px_rgba(30,58,138,0.12)] ring-1 ring-gray-100 p-2"
+              >
+                <div className="w-full max-w-[320px] mx-auto overflow-hidden instagram-embed-container">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-permalink={reel.url}
+                    data-instgrm-version="14"
+                    style={{
+                      background: "transparent",
+                      border: 0,
+                      borderRadius: "1px",
+                      boxShadow: "none",
+                      margin: 0,
+                      padding: 0,
+                      width: "100%",
+                    }}
+                  >
+                    <a
+                      href={reel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col items-center justify-center min-h-[360px] p-8 text-center bg-gradient-to-br from-secondary to-slate-900 text-white rounded-[2rem] space-y-4"
+                    >
+                      <Instagram size={36} className="text-primary" />
+                      <span className="text-sm font-bold">{reel.title}</span>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-white/80 underline underline-offset-4">
+                        Assistir em {SITE_DATA.contacts.instagram} <ExternalLink size={12} />
+                      </span>
+                    </a>
+                  </blockquote>
                 </div>
-                <span className="text-white/60 text-[10px] uppercase font-bold tracking-widest">
-                  Ver no Reels
-                </span>
               </div>
-
-              {/* Interaction layer */}
-              <a
-                href={reel.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute inset-0 z-10"
-                aria-label="Assistir no Instagram"
-              />
-
-              {/* Video Frame Mockup */}
-              <div className="absolute bottom-6 left-6 right-6 space-y-2">
-                <div className="h-1 w-full bg-white/20 rounded-full overflow-hidden">
-                  <div className="h-full bg-white w-1/3" />
-                </div>
-                <div className="flex justify-between items-center text-[8px] text-white/50 font-bold uppercase tracking-tighter">
-                  <span>Joel Lima Advocacia</span>
-                  <span>0:30</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center">
+            <Button href={SITE_DATA.links.instagram} variant="outline">
+              <Instagram size={18} />
+              Acompanhar {SITE_DATA.contacts.instagram}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

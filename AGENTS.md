@@ -17,6 +17,7 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
   - `src/content/` — Conteúdo estruturado e dados institucionais centralizados, separados da camada visual.
   - `src/lib/` — Utilitários compartilhados.
   - `public/` — Ativos estáticos e imagens.
+  - `tests/` — Testes automatizados (Vitest).
 
 ## Convenções e Padrões
 
@@ -29,7 +30,14 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 - **TypeScript, ESLint e Formatação**:
   - Respeitar a tipagem estrita (`strict: true`), evitar `any` explícito, não deixar importações sem uso, escapar aspas em texto JSX (`&ldquo;`/`&rdquo;` ou `&quot;`) e usar o alias `@/*` para importações internas a partir de `src/*`.
   - Seguir a configuração oficial do ESLint para Next.js (`eslint.config.mjs`) integrada ao Prettier (`.prettierrc`, `.prettierignore` e `eslint-config-prettier`).
-- **Formulários e Server Actions**: Validar entradas no servidor (ex.: com Zod) antes de processar ações.
+- **Hooks, CI e Fluxo de Trabalho**:
+  - Trabalhar em branch separada da `main` e integrar alterações via Pull Request.
+  - Commits passam pelo hook de `pre-commit` com Husky (`.husky/pre-commit`) e `lint-staged` (`package.json`), executando ESLint e Prettier nos arquivos em stage.
+  - Pull requests disparam o workflow do GitHub Actions (`.github/workflows/lint-and-format.yml`) rodando Prettier, ESLint e `npm test` em paralelo.
+- **Formulários, Anti-Spam e Conformidade (OAB / LGPD)**:
+  - Validar todas as entradas no servidor com Zod (com `.trim()` e limites máximos `.max()`), honeypot anti-bot e rate limiting, sem registrar dados pessoais (PII) em logs.
+  - Não expor links crus `wa.me/...` diretamente no HTML estático; utilizar a pré-triagem validada no servidor (`WhatsAppTriage`) para prevenir coleta por scrapers.
+  - Respeitar o Provimento nº 205/2021 da OAB: manter linguagem sóbria, técnica e estritamente informativa (sem promessa de resultado ou tom mercantilista) e preservar a identificação profissional (`OAB/PE`).
 - **Acessibilidade e Idioma**: Preservar foco visível (`:focus-visible`), semântica acessível e manter todo conteúdo voltado ao usuário, metadados e mensagens em **português do Brasil**.
 
 ## Comandos e Verificação
@@ -38,10 +46,12 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 - `npm run lint` — Verificação de lint (ESLint).
 - `npm run format` — Formatação automática com Prettier.
 - `npm run format:check` — Verificação de formatação sem alterar arquivos.
+- `npm run typecheck` — Verificação rápida de tipos TypeScript (`tsc --noEmit`).
 - `npm run build` — Build de produção e validação de tipos/rotas (requer acesso à rede quando `next/font/google` busca fontes externas).
 - `npm run start` — Execução em modo de produção.
+- `npm test` — Executa o build de produção e os testes automatizados com Vitest (`vitest.config.mts` e `tests/`), iniciando e encerrando o servidor automaticamente.
 
-Antes de concluir alterações de código, valide com `npm run format:check`, `npm run lint` e `npm run build`.
+Antes de concluir alterações de código, valide com `npm run format:check`, `npm run lint` e `npm test` (ou `npm run build`).
 
 ### Auditoria de Navegador e Performance
 
