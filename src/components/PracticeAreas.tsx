@@ -34,7 +34,7 @@ export default function PracticeAreas() {
                     <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
                       <Icon size={28} />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary/70 bg-secondary/5 px-4 py-1.5 rounded-full">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary bg-secondary/10 px-4 py-1.5 rounded-full">
                       {area.tag}
                     </span>
                   </div>

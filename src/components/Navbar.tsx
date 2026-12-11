@@ -41,7 +41,7 @@ export default function Navbar() {
           "w-full sticky top-0 z-50 transition-all duration-500 hidden md:block",
           isStuck
             ? "bg-white/85 backdrop-blur-md border-b border-gray-100 py-3 shadow-sm"
-            : "bg-transparent border-b border-transparent py-10"
+            : "bg-transparent border-b border-transparent py-6"
         )}
       >
         <div className="max-w-6xl mx-auto px-4 flex justify-center items-center gap-8">

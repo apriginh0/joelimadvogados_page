@@ -9,7 +9,11 @@ export default function NotFound() {
     <main className="min-h-screen bg-neutral-50 flex flex-col font-sans">
       <Navbar />
 
-      <section className="flex-grow flex items-center justify-center py-24 px-6">
+      <section
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex-grow flex items-center justify-center py-24 px-6 outline-none"
+      >
         <div className="max-w-xl w-full bg-white rounded-[2.5rem] p-10 md:p-14 border border-gray-100 shadow-[0_20px_60px_rgba(30,58,138,0.06)] text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
             <Scale size={32} />

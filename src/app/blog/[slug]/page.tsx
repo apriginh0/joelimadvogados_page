@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BLOG_POSTS } from "@/content/blogData";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { BLOG_POSTS, getBlogPostBySlug } from "@/content/blogData";
 import { SITE_DATA } from "@/content/siteData";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -21,7 +22,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPost({ params }: PageProps) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -114,7 +115,7 @@ export default async function BlogPost({ params }: PageProps) {
       />
       <Navbar />
 
-      <article className="flex-grow pb-24">
+      <article id="conteudo-principal" tabIndex={-1} className="flex-grow pb-24 outline-none">
         <div className="bg-neutral-50 py-16 md:py-20 px-6 border-b border-gray-100">
           <div className="max-w-3xl mx-auto space-y-8 text-center">
             <Link
@@ -150,12 +151,11 @@ export default async function BlogPost({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Content — apenas HTML interno versionado em src/content/blogData.ts */}
+        {/* Content — MDX versionado em src/content/blog/*.mdx */}
         <div className="max-w-3xl mx-auto px-6 py-16">
-          <div
-            className="prose prose-lg prose-headings:font-bold prose-headings:text-secondary prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-primary prose-strong:text-secondary max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          <div className="prose prose-lg prose-headings:font-bold prose-headings:text-secondary prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-primary prose-strong:text-secondary max-w-none">
+            <MDXRemote source={post.content} />
+          </div>
 
           <p className="mt-12 p-5 rounded-2xl bg-neutral-50 border border-gray-100 text-xs text-gray-500 leading-relaxed">
             <strong>Nota informativa:</strong> Este conteúdo possui caráter meramente educativo e

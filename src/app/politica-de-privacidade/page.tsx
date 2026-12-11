@@ -18,7 +18,11 @@ export default function PoliticaPrivacidade() {
     <main className="min-h-screen bg-white flex flex-col font-sans">
       <Navbar />
 
-      <article className="flex-grow py-20 md:py-24 px-6 md:px-12">
+      <article
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex-grow py-20 md:py-24 px-6 md:px-12 outline-none"
+      >
         <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:text-secondary prose-p:text-gray-600 prose-li:text-gray-600">
           <h1>Política de Privacidade</h1>
           <p className="text-sm text-gray-500 italic">Última atualização: fevereiro de 2026</p>

@@ -37,7 +37,9 @@ body {
 
 /* Reset de margens para embeds do Instagram */
 .instagram-embed-container iframe {
-  margin-bottom: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
 }
 
 @keyframes heroCardEnter {

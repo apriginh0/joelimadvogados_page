@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
           {SITE_DATA.office.address.city} - {SITE_DATA.office.address.state} • Atendimento
           Consultivo
         </span>
-        <span>joellima.adv.br</span>
+        <span>{SITE_DATA.url.replace(/^https?:\/\//, "")}</span>
       </div>
     </div>,
     {

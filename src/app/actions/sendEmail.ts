@@ -233,7 +233,10 @@ export async function startWhatsAppTriage(
   }
 
   const { name, area, summary } = result.data;
-  const rawNumber = (process.env.WHATSAPP_NUMBER || "5587999615807").replace(/\D/g, "");
+  const rawNumber = (process.env.WHATSAPP_NUMBER || SITE_DATA.contacts.whatsappDigits).replace(
+    /\D/g,
+    ""
+  );
 
   const greetingLines = [
     `Olá! Meu nome é ${name}.`,

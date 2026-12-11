@@ -83,6 +83,7 @@ describe("Smoke test de produção", () => {
     expect(html).toContain("OAB/PE 57.976");
     expect(html).toContain('id="areas-de-atuacao"');
     expect(html).not.toContain("wa.me/5587999615807");
+    expect(html).not.toContain("(87) 9 9961-5807");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
     expect(response.headers.get("x-frame-options")).toBe("DENY");
   });

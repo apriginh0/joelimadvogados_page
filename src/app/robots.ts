@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_DATA } from "@/content/siteData";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/private/",
     },
-    sitemap: "https://joellima.adv.br/sitemap.xml",
+    sitemap: `${SITE_DATA.url}/sitemap.xml`,
   };
 }

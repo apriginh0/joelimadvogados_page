@@ -19,7 +19,11 @@ export default function Blog() {
     <main className="min-h-screen bg-neutral-50 flex flex-col font-sans">
       <Navbar />
 
-      <div className="flex-grow py-20 md:py-24 px-6 md:px-12">
+      <div
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex-grow py-20 md:py-24 px-6 md:px-12 outline-none"
+      >
         <div className="max-w-7xl mx-auto space-y-16">
           <header className="text-center space-y-6">
             <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] bg-primary/5 px-4 py-2 border border-primary/10 rounded-full inline-block">

@@ -13,7 +13,7 @@ export interface PracticeArea {
 }
 
 export const SITE_DATA = {
-  url: "https://joellima.adv.br",
+  url: "https://joellimaadvocacia.com.br",
   office: {
     name: "Joel Lima Advocacia",
     brandParts: {
@@ -50,6 +50,8 @@ export const SITE_DATA = {
   contacts: {
     phoneDisplay: "(87) 9 9961-5807",
     whatsappDisplay: "(87) 9 9961-5807",
+    whatsappMasked: "(87) 9 9961-••••",
+    whatsappDigits: "5587999615807",
     email: "joellimaadvogado@gmail.com",
     instagram: "@joellimaadvocacia",
   },
@@ -129,17 +131,17 @@ export const SITE_DATA = {
   instagramReels: [
     {
       id: "1",
-      url: "https://www.instagram.com/reel/DUqdStoEeb3/",
+      url: "https://www.instagram.com/reel/Dgasd1PpRpU/",
       title: "Informativo jurídico — Reel 1",
     },
     {
       id: "2",
-      url: "https://www.instagram.com/reel/DUbCrT3EaSy/",
+      url: "https://www.instagram.com/reel/DcywxAitlgj/",
       title: "Informativo jurídico — Reel 2",
     },
     {
       id: "3",
-      url: "https://www.instagram.com/reel/DUYe8WLER5L/",
+      url: "https://www.instagram.com/reel/DgK5t-mNj8Z/",
       title: "Informativo jurídico — Reel 3",
     },
   ] satisfies InstagramReel[],

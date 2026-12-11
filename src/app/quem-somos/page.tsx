@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
@@ -20,7 +21,11 @@ export default function QuemSomos() {
     <main className="min-h-screen bg-neutral-50 flex flex-col font-sans">
       <Navbar />
 
-      <div className="flex-grow py-20 md:py-24 px-6 md:px-12">
+      <div
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex-grow py-20 md:py-24 px-6 md:px-12 outline-none"
+      >
         <div className="max-w-4xl mx-auto space-y-16">
           <header className="text-center space-y-6">
             <div className="inline-block px-4 py-1.5 bg-primary/10 rounded-full border border-primary/20 animate-fade-slide-up">
@@ -30,7 +35,9 @@ export default function QuemSomos() {
             </div>
             <h1 className="text-4xl md:text-6xl font-extralight text-secondary uppercase tracking-tighter">
               {office.brandParts.prefix}{" "}
-              <span className="font-bold">{office.brandParts.highlight}</span>
+              <span className="font-bold font-serif italic text-primary">
+                {office.brandParts.highlight}
+              </span>
             </h1>
             <div className="w-24 h-1.5 bg-primary mx-auto" />
           </header>
@@ -44,7 +51,29 @@ export default function QuemSomos() {
               cada cliente.
             </p>
 
-            <div className="grid md:grid-cols-2 gap-8 my-16">
+            {/* Galeria institucional com imagens reais do escritório */}
+            <div className="grid sm:grid-cols-2 gap-6 py-4">
+              <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden bg-white border border-gray-100 shadow-sm">
+                <Image
+                  src="/images/escritorio1.jpg"
+                  alt="Espaço de atendimento do escritório Joel Lima Advocacia"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden bg-white border border-gray-100 shadow-sm">
+                <Image
+                  src="/images/escritorio2.jpg"
+                  alt="Ambiente interno do escritório Joel Lima Advocacia"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 my-12">
               <div className="group p-10 rounded-[2rem] bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500">
                 <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
                   <Scale size={24} />
@@ -64,7 +93,7 @@ export default function QuemSomos() {
                   <Target size={24} />
                 </div>
                 <h2 className="font-bold text-white text-2xl mb-4">Nossa Visão</h2>
-                <p className="text-sm text-white/80 leading-relaxed">
+                <p className="text-sm text-white/85 leading-relaxed">
                   Consolidar-se como referência em advocacia consultiva e contenciosa no Sertão de
                   Pernambuco e em atendimentos digitais, aliando tradição ética e atualização
                   constante.
@@ -87,7 +116,7 @@ export default function QuemSomos() {
                 prevenção e resolução de conflitos contratuais, responsabilidade civil, obrigações e
                 planejamento sucessório familiar.
               </p>
-              <div className="pt-4 border-t border-gray-100 flex items-center gap-3 text-sm text-gray-500">
+              <div className="pt-4 border-t border-gray-100 flex items-center gap-3 text-sm text-gray-600">
                 <MapPin size={18} className="text-primary shrink-0" />
                 <span>Sede presencial: {office.address.full}</span>
               </div>

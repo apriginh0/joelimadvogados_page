@@ -14,7 +14,7 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 - **Organização por responsabilidades**:
   - `src/app/` — Rotas, layouts, metadados/SEO e Server Actions.
   - `src/components/` — Componentes reutilizáveis de interface e formulários.
-  - `src/content/` — Conteúdo estruturado e dados institucionais centralizados, separados da camada visual.
+  - `src/content/` — Conteúdo estruturado (`siteData.ts`, `blogData.ts` e artigos MDX em `src/content/blog/*.mdx`), separados da camada visual.
   - `src/lib/` — Utilitários compartilhados.
   - `public/` — Ativos estáticos e imagens.
   - `tests/` — Testes automatizados (Vitest).
@@ -50,6 +50,7 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 - `npm run build` — Build de produção e validação de tipos/rotas (requer acesso à rede quando `next/font/google` busca fontes externas).
 - `npm run start` — Execução em modo de produção.
 - `npm test` — Executa o build de produção e os testes automatizados com Vitest (`vitest.config.mts` e `tests/`), iniciando e encerrando o servidor automaticamente.
+- `npm run test:e2e` — Executa os testes E2E e de acessibilidade (`Playwright` + `@axe-core/playwright` em `tests/e2e/`).
 
 Antes de concluir alterações de código, valide com `npm run format:check`, `npm run lint` e `npm test` (ou `npm run build`).
 

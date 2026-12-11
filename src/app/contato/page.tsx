@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Phone, Mail, Instagram, MessageCircle, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MessageCircle, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_DATA } from "@/content/siteData";
 import ContactForm from "@/components/form/ContactForm";
-import { WhatsAppButton } from "@/components/WhatsAppTriage";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
+import { InstagramIcon } from "@/components/icons/BrandIcons";
+import MaskedPhone from "@/components/MaskedPhone";
 
 export const metadata: Metadata = {
   title: "Canais de Atendimento",
@@ -21,16 +23,21 @@ export default function Contato() {
     <main className="min-h-screen bg-neutral-50 flex flex-col font-sans">
       <Navbar />
 
-      <div className="flex-grow py-20 md:py-24 px-6 md:px-12">
+      <div
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex-grow py-20 md:py-24 px-6 md:px-12 outline-none"
+      >
         <div className="max-w-7xl mx-auto">
           <header className="text-center mb-20 space-y-6">
             <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px] bg-primary/5 px-4 py-2 border border-primary/10 rounded-full inline-block">
               Atendimento Consultivo • {office.oab}
             </span>
             <h1 className="text-4xl md:text-6xl font-extralight text-secondary tracking-tight uppercase">
-              Canais de <span className="font-bold">Atendimento</span>
+              Canais de{" "}
+              <span className="font-bold font-serif italic text-primary">Atendimento</span>
             </h1>
-            <p className="text-gray-500 max-w-2xl mx-auto italic">
+            <p className="text-gray-600 max-w-2xl mx-auto italic">
               &ldquo;Estamos prontos para ouvir sua demanda e oferecer a análise técnica que o seu
               caso exige.&rdquo;
             </p>
@@ -39,33 +46,32 @@ export default function Contato() {
           <div className="grid lg:grid-cols-3 gap-12 items-start">
             {/* Contact Hub Cards */}
             <div className="lg:col-span-2 grid md:grid-cols-2 gap-8">
-              <WhatsAppButton
-                variant="unstyled"
-                ariaLabel="Iniciar pré-triagem de atendimento via WhatsApp"
-                className="group relative bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[280px] ring-2 ring-primary/20"
-              >
-                <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ArrowUpRight size={24} className="text-gray-300" />
-                </div>
-
+              <div className="group relative bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[280px] ring-2 ring-primary/20">
                 <div className="space-y-6">
-                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
                     <MessageCircle className="text-primary" size={32} />
                   </div>
                   <div>
-                    <h2 className="font-bold text-2xl text-secondary mb-2 group-hover:text-primary transition-colors">
-                      WhatsApp Jurídico
-                    </h2>
-                    <p className="text-sm text-gray-500 font-medium">
+                    <h2 className="font-bold text-2xl text-secondary mb-2">WhatsApp Jurídico</h2>
+                    <p className="text-sm text-gray-600 font-medium">
                       Canal direto com pré-triagem rápida para organizar seu atendimento.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-lg font-bold text-gray-900 border-t border-gray-50 pt-6 mt-6">
-                  {contacts.whatsappDisplay}
-                </p>
-              </WhatsAppButton>
+                <div className="border-t border-gray-100 pt-5 mt-6 space-y-3">
+                  <MaskedPhone
+                    masked={contacts.whatsappMasked}
+                    className="text-base sm:text-lg font-bold text-gray-900"
+                    buttonClassName="text-primary"
+                  />
+                  <div>
+                    <WhatsAppButton variant="primary" className="w-full py-3">
+                      <MessageCircle size={16} /> Iniciar Pré-Triagem
+                    </WhatsAppButton>
+                  </div>
+                </div>
+              </div>
 
               <div className="group relative bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col justify-between min-h-[280px]">
                 <div className="space-y-6">
@@ -74,15 +80,19 @@ export default function Contato() {
                   </div>
                   <div>
                     <h2 className="font-bold text-2xl text-secondary mb-2">Telefone</h2>
-                    <p className="text-sm text-gray-500 font-medium">
+                    <p className="text-sm text-gray-600 font-medium">
                       Atendimento institucional em horário comercial.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-lg font-bold text-gray-900 border-t border-gray-50 pt-6 mt-6">
-                  {contacts.phoneDisplay}
-                </p>
+                <div className="border-t border-gray-100 pt-5 mt-6">
+                  <MaskedPhone
+                    masked={contacts.whatsappMasked}
+                    className="text-base sm:text-lg font-bold text-gray-900"
+                    buttonClassName="text-secondary"
+                  />
+                </div>
               </div>
 
               <ContactCard
@@ -94,7 +104,7 @@ export default function Contato() {
               />
 
               <ContactCard
-                icon={<Instagram className="text-primary" size={32} />}
+                icon={<InstagramIcon className="text-primary" size={32} />}
                 title="Instagram"
                 value={contacts.instagram}
                 description="Conteúdos informativos sobre Direito Previdenciário e Civil."
@@ -168,7 +178,7 @@ function ContactCard({ icon, title, value, description, href }: ContactCardProps
       className="group relative bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[280px]"
     >
       <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity">
-        <ArrowUpRight size={24} className="text-gray-300" />
+        <ArrowUpRight size={24} className="text-gray-400" />
       </div>
 
       <div className="space-y-6">
@@ -179,11 +189,11 @@ function ContactCard({ icon, title, value, description, href }: ContactCardProps
           <h2 className="font-bold text-2xl text-secondary mb-2 group-hover:text-primary transition-colors">
             {title}
           </h2>
-          <p className="text-sm text-gray-500 font-medium">{description}</p>
+          <p className="text-sm text-gray-600 font-medium">{description}</p>
         </div>
       </div>
 
-      <p className="text-base sm:text-lg font-bold text-gray-900 border-t border-gray-50 pt-6 mt-6 break-all">
+      <p className="text-base sm:text-lg font-bold text-gray-900 border-t border-gray-100 pt-6 mt-6 break-words">
         {value}
       </p>
     </a>

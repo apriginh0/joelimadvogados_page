@@ -1,34 +1,12 @@
 "use client";
 
-import {
-  createContext,
-  useActionState,
-  useContext,
-  useEffect,
-  useId,
-  useState,
-  type ReactNode,
-} from "react";
+import { useActionState, useEffect, useId } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { MessageCircle, X, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { startWhatsAppTriage, type WhatsAppTriageState } from "@/app/actions/sendEmail";
 import { SITE_DATA } from "@/content/siteData";
-import { cn } from "@/lib/utils";
-
-interface WhatsAppTriageContextValue {
-  openTriage: (defaultArea?: "Direito Previdenciário" | "Direito Civil" | "Outra demanda") => void;
-}
-
-const WhatsAppTriageContext = createContext<WhatsAppTriageContextValue | null>(null);
-
-export function useWhatsAppTriage() {
-  const ctx = useContext(WhatsAppTriageContext);
-  if (!ctx) {
-    throw new Error("useWhatsAppTriage deve ser usado dentro de WhatsAppTriageProvider");
-  }
-  return ctx;
-}
+import type { TriageArea } from "@/components/whatsapp/WhatsAppTriageContext";
 
 const initialTriageState: WhatsAppTriageState = {
   success: false,
@@ -36,34 +14,11 @@ const initialTriageState: WhatsAppTriageState = {
   errors: {},
 };
 
-export function WhatsAppTriageProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [defaultArea, setDefaultArea] = useState<
-    "Direito Previdenciário" | "Direito Civil" | "Outra demanda"
-  >("Direito Previdenciário");
-
-  const openTriage = (
-    area: "Direito Previdenciário" | "Direito Civil" | "Outra demanda" = "Direito Previdenciário"
-  ) => {
-    setDefaultArea(area);
-    setIsOpen(true);
-  };
-
-  const closeTriage = () => setIsOpen(false);
-
-  return (
-    <WhatsAppTriageContext.Provider value={{ openTriage }}>
-      {children}
-      {isOpen && <WhatsAppTriageDialog defaultArea={defaultArea} onClose={closeTriage} />}
-    </WhatsAppTriageContext.Provider>
-  );
-}
-
-function WhatsAppTriageDialog({
+export function WhatsAppTriageDialog({
   defaultArea,
   onClose,
 }: {
-  defaultArea: "Direito Previdenciário" | "Direito Civil" | "Outra demanda";
+  defaultArea: TriageArea;
   onClose: () => void;
 }) {
   const [state, formAction] = useActionState(startWhatsAppTriage, initialTriageState);
@@ -104,7 +59,7 @@ function WhatsAppTriageDialog({
             <h2 id={titleId} className="text-xl font-bold">
               Iniciar conversa no WhatsApp
             </h2>
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-white/75">
               {SITE_DATA.office.fullName} • {SITE_DATA.office.oab}
             </p>
           </div>
@@ -112,7 +67,7 @@ function WhatsAppTriageDialog({
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de atendimento"
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -136,7 +91,6 @@ function WhatsAppTriageDialog({
             </div>
           ) : (
             <form action={formAction} className="space-y-4">
-              {/* Honeypot anti-bot */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="wa-website">Não preencha este campo</label>
                 <input
@@ -261,61 +215,6 @@ function TriageSubmitButton() {
           <MessageCircle size={18} /> Iniciar Atendimento no WhatsApp
         </>
       )}
-    </button>
-  );
-}
-
-interface WhatsAppButtonProps {
-  children: ReactNode;
-  className?: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "unstyled";
-  defaultArea?: "Direito Previdenciário" | "Direito Civil" | "Outra demanda";
-  ariaLabel?: string;
-}
-
-export function WhatsAppButton({
-  children,
-  className,
-  variant = "primary",
-  defaultArea = "Direito Previdenciário",
-  ariaLabel,
-}: WhatsAppButtonProps) {
-  const { openTriage } = useWhatsAppTriage();
-
-  if (variant === "unstyled") {
-    return (
-      <button
-        type="button"
-        onClick={() => openTriage(defaultArea)}
-        aria-label={ariaLabel}
-        className={cn("cursor-pointer text-left", className)}
-      >
-        {children}
-      </button>
-    );
-  }
-
-  const baseStyles =
-    "inline-flex items-center justify-center gap-2 px-8 py-4 font-bold uppercase tracking-widest text-[10px] transition-all rounded-xl hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer";
-
-  const variants = {
-    primary:
-      "bg-primary text-white shadow-[0_10px_25px_rgba(4,120,87,0.25)] hover:shadow-[0_20px_40px_rgba(4,120,87,0.35)] hover:bg-emerald-800 focus:ring-primary",
-    secondary:
-      "bg-secondary text-white shadow-lg shadow-secondary/20 hover:bg-opacity-90 focus:ring-secondary",
-    outline:
-      "bg-white border border-gray-200 text-secondary hover:bg-gray-50 hover:border-secondary focus:ring-gray-200",
-    ghost: "bg-transparent text-secondary hover:bg-gray-50 focus:ring-gray-100",
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={() => openTriage(defaultArea)}
-      aria-label={ariaLabel}
-      className={cn(baseStyles, variants[variant], className)}
-    >
-      {children}
     </button>
   );
 }

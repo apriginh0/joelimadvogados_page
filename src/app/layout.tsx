@@ -3,7 +3,7 @@ import { Geist, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import { WhatsAppTriageProvider } from "@/components/WhatsAppTriage";
+import { WhatsAppTriageProvider } from "@/components/whatsapp/WhatsAppTriageContext";
 import { SITE_DATA } from "@/content/siteData";
 
 const geistSans = Geist({
@@ -102,6 +102,12 @@ export default function RootLayout({
   return (
     <html lang="pt-br" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${playfair.variable} antialiased`}>
+        <a
+          href="#conteudo-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-secondary focus:text-white focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:shadow-xl"
+        >
+          Pular para o conteúdo
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { useWhatsAppTriage } from "@/components/WhatsAppTriage";
+import { useWhatsAppTriage } from "@/components/whatsapp/WhatsAppTriageContext";
 
 export default function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false);

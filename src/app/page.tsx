@@ -4,8 +4,9 @@ import PracticeAreas from "@/components/PracticeAreas";
 import InstagramHighlights from "@/components/InstagramHighlights";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
-import { WhatsAppButton } from "@/components/WhatsAppTriage";
-import { MessageCircle, Instagram, ArrowRight, ShieldCheck, Scale } from "lucide-react";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
+import { InstagramIcon } from "@/components/icons/BrandIcons";
+import { MessageCircle, ArrowRight, ShieldCheck, Scale } from "lucide-react";
 import { SITE_DATA } from "@/content/siteData";
 
 export default function Home() {
@@ -20,7 +21,11 @@ export default function Home() {
       <Navbar />
 
       {/* 3. Destaque Previdenciário & Orientação */}
-      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto flex-grow relative overflow-hidden">
+      <section
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="py-24 px-6 md:px-12 max-w-7xl mx-auto flex-grow relative overflow-hidden outline-none"
+      >
         <div className="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10" />
         <div className="absolute bottom-20 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-[100px] -z-10" />
 
@@ -76,7 +81,7 @@ export default function Home() {
             <div className="relative aspect-[9/16] w-full max-w-[330px] bg-neutral-900 rounded-[3rem] overflow-hidden shadow-[0_40px_80px_rgba(30,58,138,0.25)] border-[12px] border-white ring-1 ring-gray-200 group">
               <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black flex flex-col items-center justify-center text-brand-white p-6 text-center space-y-6">
                 <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center animate-pulse">
-                  <Instagram size={40} className="text-primary" />
+                  <InstagramIcon size={40} className="text-primary" />
                 </div>
 
                 <div className="space-y-3">

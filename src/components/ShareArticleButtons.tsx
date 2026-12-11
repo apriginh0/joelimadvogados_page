@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check, Linkedin, Facebook, MessageCircle } from "lucide-react";
+import { Share2, Check, MessageCircle } from "lucide-react";
+import { LinkedinIcon, FacebookIcon } from "@/components/icons/BrandIcons";
 
 interface ShareArticleButtonsProps {
   url: string;
@@ -44,7 +45,7 @@ export default function ShareArticleButtons({ url, title }: ShareArticleButtonsP
         aria-label="Compartilhar artigo no LinkedIn"
         className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"
       >
-        <Linkedin size={18} />
+        <LinkedinIcon size={18} />
       </a>
 
       <a
@@ -55,7 +56,7 @@ export default function ShareArticleButtons({ url, title }: ShareArticleButtonsP
         aria-label="Compartilhar artigo no Facebook"
         className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all"
       >
-        <Facebook size={18} />
+        <FacebookIcon size={18} />
       </a>
 
       <button

@@ -59,7 +59,7 @@ export default function PuzzleHero() {
   const { brandParts, specialties } = SITE_DATA.office;
 
   return (
-    <section className="relative w-full min-h-[60vh] md:min-h-[75vh] bg-gradient-to-b from-white to-neutral-50 flex items-start justify-center overflow-visible pt-3 md:pt-5 pb-20 px-6">
+    <section className="relative w-full min-h-[60vh] md:min-h-[75vh] bg-gradient-to-b from-white to-neutral-50 flex items-start justify-center overflow-visible pt-3 md:pt-5 pb-20 mb-14 md:mb-32 px-6">
       {/* Background Decorative Element */}
       <div className="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary/20 blur-[120px]" />
