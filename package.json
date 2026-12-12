@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && vitest run",
     "test:e2e": "playwright test",
+    "knip": "knip",
+    "analyze": "ANALYZE=true next build",
     "prepare": "husky"
   },
   "dependencies": {
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@next/bundle-analyzer": "^16.5.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -37,6 +40,7 @@
     "eslint-config-next": "^16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "husky": "^9.1.7",
+    "knip": "^6.55.0",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",

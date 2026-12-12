@@ -15,7 +15,7 @@ export interface BlogPost {
 
 const BLOG_DIR = path.join(process.cwd(), "src/content/blog");
 
-export function getAllBlogPosts(): BlogPost[] {
+function getAllBlogPosts(): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   const files = fs.readdirSync(BLOG_DIR).filter((file) => file.endsWith(".mdx"));

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { SITE_DATA } from "@/content/siteData";
 import { cn } from "@/lib/utils";
 
 interface MaskedPhoneProps {
@@ -10,10 +11,14 @@ interface MaskedPhoneProps {
   buttonClassName?: string;
 }
 
-// Evita expor o número completo no HTML estático / payload RSC para scrapers
+// Formata no cliente a partir de SITE_DATA para evitar expor o número completo no HTML estático / payload RSC
 function formatPhoneClientSide(): string {
-  const parts = ["(87)", "9", "9961", "5807"];
-  return `${parts[0]} ${parts[1]} ${parts[2]}-${parts[3]}`;
+  const digits = SITE_DATA.contacts.whatsappDigits;
+  const local = digits.startsWith("55") ? digits.slice(2) : digits;
+  if (local.length === 11) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 3)} ${local.slice(3, 7)}-${local.slice(7)}`;
+  }
+  return local;
 }
 
 export default function MaskedPhone({ masked, className, buttonClassName }: MaskedPhoneProps) {

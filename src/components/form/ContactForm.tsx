@@ -5,6 +5,12 @@ import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { sendEmail, type FormState } from "@/app/actions/sendEmail";
 import Button from "@/components/ui/Button";
+import {
+  FORM_INPUT_CLASS,
+  FormFieldError,
+  FormFieldLabel,
+  HoneypotField,
+} from "@/components/form/FormField";
 import { SITE_DATA } from "@/content/siteData";
 import { Send, Loader2 } from "lucide-react";
 
@@ -22,19 +28,10 @@ export default function ContactForm() {
       action={formAction}
       className="space-y-6 bg-white p-8 md:p-10 rounded-[2rem] border border-gray-100 shadow-sm"
     >
-      {/* Honeypot anti-bot */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="contact-website">Não preencha este campo</label>
-        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      <HoneypotField id="contact-website" />
 
       <div className="space-y-2">
-        <label
-          htmlFor="name"
-          className="text-sm font-bold text-gray-700 uppercase tracking-wider block"
-        >
-          Nome Completo
-        </label>
+        <FormFieldLabel htmlFor="name">Nome Completo</FormFieldLabel>
         <input
           type="text"
           id="name"
@@ -45,19 +42,14 @@ export default function ContactForm() {
           autoComplete="name"
           aria-invalid={Boolean(state?.errors?.name)}
           aria-describedby={state?.errors?.name ? "name-error" : undefined}
-          className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-gray-400"
+          className={FORM_INPUT_CLASS}
         />
-        <ValidationError id="name-error" error={state?.errors?.name} />
+        <FormFieldError id="name-error" error={state?.errors?.name} />
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <label
-            htmlFor="email"
-            className="text-sm font-bold text-gray-700 uppercase tracking-wider block"
-          >
-            E-mail
-          </label>
+          <FormFieldLabel htmlFor="email">E-mail</FormFieldLabel>
           <input
             type="email"
             id="email"
@@ -68,18 +60,13 @@ export default function ContactForm() {
             autoComplete="email"
             aria-invalid={Boolean(state?.errors?.email)}
             aria-describedby={state?.errors?.email ? "email-error" : undefined}
-            className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-gray-400"
+            className={FORM_INPUT_CLASS}
           />
-          <ValidationError id="email-error" error={state?.errors?.email} />
+          <FormFieldError id="email-error" error={state?.errors?.email} />
         </div>
 
         <div className="space-y-2">
-          <label
-            htmlFor="phone"
-            className="text-sm font-bold text-gray-700 uppercase tracking-wider block"
-          >
-            Telefone / WhatsApp
-          </label>
+          <FormFieldLabel htmlFor="phone">Telefone / WhatsApp</FormFieldLabel>
           <input
             type="tel"
             id="phone"
@@ -90,19 +77,14 @@ export default function ContactForm() {
             autoComplete="tel"
             aria-invalid={Boolean(state?.errors?.phone)}
             aria-describedby={state?.errors?.phone ? "phone-error" : undefined}
-            className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-gray-400"
+            className={FORM_INPUT_CLASS}
           />
-          <ValidationError id="phone-error" error={state?.errors?.phone} />
+          <FormFieldError id="phone-error" error={state?.errors?.phone} />
         </div>
       </div>
 
       <div className="space-y-2">
-        <label
-          htmlFor="message"
-          className="text-sm font-bold text-gray-700 uppercase tracking-wider block"
-        >
-          Mensagem
-        </label>
+        <FormFieldLabel htmlFor="message">Mensagem</FormFieldLabel>
         <textarea
           id="message"
           name="message"
@@ -112,9 +94,9 @@ export default function ContactForm() {
           required
           aria-invalid={Boolean(state?.errors?.message)}
           aria-describedby={state?.errors?.message ? "message-error" : undefined}
-          className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-gray-400 resize-none"
+          className={`${FORM_INPUT_CLASS} resize-none`}
         />
-        <ValidationError id="message-error" error={state?.errors?.message} />
+        <FormFieldError id="message-error" error={state?.errors?.message} />
       </div>
 
       <div className="space-y-2">
@@ -137,7 +119,7 @@ export default function ContactForm() {
             .
           </span>
         </label>
-        <ValidationError id="lgpd-error" error={state?.errors?.lgpdConsent} />
+        <FormFieldError id="lgpd-error" error={state?.errors?.lgpdConsent} />
       </div>
 
       <div className="pt-2">
@@ -177,14 +159,5 @@ function SubmitButton() {
         </>
       )}
     </Button>
-  );
-}
-
-function ValidationError({ id, error }: { id: string; error?: string[] }) {
-  if (!error || error.length === 0) return null;
-  return (
-    <p id={id} className="text-xs text-red-600 font-medium ml-1">
-      {error[0]}
-    </p>
   );
 }

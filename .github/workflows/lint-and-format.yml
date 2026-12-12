@@ -51,6 +51,17 @@ jobs:
       - name: Run linter (ESLint)
         run: npm run lint
 
+  audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
   test:
     name: Vitest
     runs-on: ubuntu-latest
