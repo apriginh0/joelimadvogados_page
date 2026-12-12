@@ -44,11 +44,11 @@ export default function QuemSomos() {
 
           <section className="space-y-8 text-gray-700 leading-relaxed text-lg">
             <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
-              O escritório nasceu do propósito de oferecer uma advocacia humanizada, técnica e
-              criteriosa. Fundado por <strong>{office.lawyerName}</strong> ({office.oab}),
-              profissional com atuação dedicada em {office.specialties.join(" e ")}, nosso trabalho
-              é pautado pela ética, clareza na orientação e compromisso com a segurança jurídica de
-              cada cliente.
+              Fundado por <strong>{office.lawyerName}</strong> ({office.oab}), o escritório atua em{" "}
+              {office.specialties.join(" e ")} e carrega, entre seus propósitos desde o início, o
+              cuidado com as pessoas aliado à conduta ética e ao rigor técnico. No dia a dia, o
+              atendimento busca traduzir regras jurídicas complexas em orientação clara para cada
+              demanda.
             </p>
 
             {/* Galeria institucional com imagens reais do escritório */}
@@ -82,9 +82,8 @@ export default function QuemSomos() {
                   Nossa Missão
                 </h2>
                 <p className="text-sm text-gray-600 leading-relaxed italic">
-                  &ldquo;Orientar e defender os direitos dos cidadãos com rigor técnico e
-                  transparência, tornando a informação jurídica clara e compreensível em todas as
-                  etapas do atendimento.&rdquo;
+                  &ldquo;Prestar orientação e defesa jurídica com clareza, permitindo que cada
+                  cliente acompanhe e compreenda todas as etapas do seu atendimento.&rdquo;
                 </p>
               </div>
 
@@ -94,9 +93,8 @@ export default function QuemSomos() {
                 </div>
                 <h2 className="font-bold text-white text-2xl mb-4">Nossa Visão</h2>
                 <p className="text-sm text-white/85 leading-relaxed">
-                  Consolidar-se como referência em advocacia consultiva e contenciosa no Sertão de
-                  Pernambuco e em atendimentos digitais, aliando tradição ética e atualização
-                  constante.
+                  Atuar de forma consistente na advocacia consultiva e contenciosa em Floresta-PE e
+                  no atendimento digital, acompanhando a evolução da legislação e da jurisprudência.
                 </p>
               </div>
             </div>
@@ -107,14 +105,14 @@ export default function QuemSomos() {
                 Atuação Técnica e Presença Regional
               </h2>
               <p className="text-gray-600 text-base leading-relaxed">
-                No <strong className="text-primary">{office.specialties[0]}</strong>, realizamos a
-                análise minuciosa do histórico contributivo, requerimentos administrativos junto ao
-                INSS, planejamento previdenciário e acompanhamento judicial.
+                Em <strong className="text-primary">{office.specialties[0]}</strong>, o atendimento
+                abrange o estudo do histórico contributivo, a instrução de pedidos administrativos
+                no INSS, o planejamento previdenciário e a condução de ações judiciais.
               </p>
               <p className="text-gray-600 text-base leading-relaxed">
-                No <strong className="text-primary">{office.specialties[1]}</strong>, atuamos na
-                prevenção e resolução de conflitos contratuais, responsabilidade civil, obrigações e
-                planejamento sucessório familiar.
+                Em <strong className="text-primary">{office.specialties[1]}</strong>, a atuação
+                envolve a análise de contratos, questões de responsabilidade civil, direito das
+                obrigações e o planejamento sucessório familiar.
               </p>
               <div className="pt-4 border-t border-gray-100 flex items-center gap-3 text-sm text-gray-600">
                 <MapPin size={18} className="text-primary shrink-0" />

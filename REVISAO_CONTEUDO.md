@@ -2,7 +2,7 @@
 
 Este documento reúne **todos os textos institucionais e artigos jurídicos** atualmente publicados no site para revisão, ajuste e aprovação do advogado responsável, em conformidade com o **Provimento nº 205/2021 da OAB**.
 
-> **Como usar**: revise os textos abaixo, edite o que desejar diretamente aqui (ou nos arquivos indicados) e marque `[x]` ao aprovar cada bloco.
+> **Como usar**: revise os textos abaixo, edite o que desejar diretamente aqui (ou nos arquivos indicados) e marque `[x]` ao aprovar cada bloco. A referência de estilo e tom de voz do advogado está registrada em [docs/tom-de-voz.md](file:///workspaces/joelimadvogados_page/docs/tom-de-voz.md).
 
 ---
 
@@ -27,18 +27,18 @@ Este documento reúne **todos os textos institucionais e artigos jurídicos** at
 ### Descrição Institucional (`src/content/siteData.ts`)
 
 - [ ] **Texto atual**:
-  > _"Atuação ética, técnica e humanizada em Direito Previdenciário e Direito Civil, com atendimento presencial em Floresta-PE e consultivo em todo o território nacional."_
+  > _"O escritório atua em Direito Previdenciário e Direito Civil, com atendimento presencial em Floresta-PE e orientação jurídica à distância em todo o país, pautado pela conduta ética e pelo cuidado com quem busca atendimento."_
 
 ### Destaque Previdenciário na Home (`src/content/siteData.ts`)
 
-- [ ] **Subtítulo**: _"Análise jurídica criteriosa para orientar segurados e famílias na defesa de seus direitos previdenciários e civis."_
-- [ ] **Bloco de destaque**: _"Teve um requerimento indeferido ou possui dúvidas junto ao INSS? Busque análise técnica individualizada para compreender seus direitos e caminhos legais."_
-- [ ] **Texto complementar**: _"Avaliamos a documentação administrativa e judicial de cada caso com transparência, ética profissional e atenção aos detalhes."_
+- [ ] **Subtítulo**: _"Orientação jurídica para auxiliar segurados e famílias na compreensão de seus direitos previdenciários e civis."_
+- [ ] **Bloco de destaque**: _"Teve um requerimento indeferido ou possui dúvidas junto ao INSS? Uma análise técnica individualizada ajuda a esclarecer o seu histórico e os caminhos legais cabíveis."_
+- [ ] **Texto complementar**: _"Cada caso depende do exame direto dos documentos administrativos e judiciais, respeitando as particularidades de quem busca atendimento."_
 
 ### Página Quem Somos (`src/app/quem-somos/page.tsx`)
 
-- [ ] **Missão atual**: _"Orientar e defender os direitos dos cidadãos com rigor técnico e transparência, tornando a informação jurídica clara e compreensível em todas as etapas do atendimento."_
-- [ ] **Visão atual**: _"Consolidar-se como referência em advocacia consultiva e contenciosa no Sertão de Pernambuco e em atendimentos digitais, aliando tradição ética e atualização constante."_
+- [ ] **Missão atual**: _"Prestar orientação e defesa jurídica com clareza, permitindo que cada cliente acompanhe e compreenda todas as etapas do seu atendimento."_
+- [ ] **Visão atual**: _"Atuar de forma consistente na advocacia consultiva e contenciosa em Floresta-PE e no atendimento digital, acompanhando a evolução da legislação e da jurisprudência."_
 
 ---
 

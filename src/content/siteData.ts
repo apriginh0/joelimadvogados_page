@@ -24,7 +24,7 @@ export const SITE_DATA = {
     lawyerName: "Joel Lima",
     oab: "OAB/PE 57.976",
     description:
-      "Atuação ética, técnica e humanizada em Direito Previdenciário e Direito Civil, com atendimento presencial em Floresta-PE e consultivo em todo o território nacional.",
+      "O escritório atua em Direito Previdenciário e Direito Civil, com atendimento presencial em Floresta-PE e orientação jurídica à distância em todo o país, pautado pela conduta ética e pelo cuidado com quem busca atendimento.",
     specialties: ["Direito Previdenciário", "Direito Civil"] as const,
     address: {
       street: "Avenida Audomar Ferraz, 236",
@@ -78,12 +78,12 @@ export const SITE_DATA = {
       tag: "Orientação Jurídica Especializada",
       title: ["Destaque", "Previdenciário"],
       description:
-        "Análise jurídica criteriosa para orientar segurados e famílias na defesa de seus direitos previdenciários e civis.",
-      highlightBefore: "Teve um requerimento indeferido ou possui dúvidas junto ao INSS? Busque ",
+        "Orientação jurídica para auxiliar segurados e famílias na compreensão de seus direitos previdenciários e civis.",
+      highlightBefore: "Teve um requerimento indeferido ou possui dúvidas junto ao INSS? Uma ",
       highlightStrong: "análise técnica individualizada",
-      highlightAfter: " para compreender seus direitos e caminhos legais.",
+      highlightAfter: " ajuda a esclarecer o seu histórico e os caminhos legais cabíveis.",
       highlightSub:
-        "Avaliamos a documentação administrativa e judicial de cada caso com transparência, ética profissional e atenção aos detalhes.",
+        "Cada caso depende do exame direto dos documentos administrativos e judiciais, respeitando as particularidades de quem busca atendimento.",
     },
     badges: [
       {
