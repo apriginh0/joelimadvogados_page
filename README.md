@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Joel Lima Advocacia — Site Institucional
 
-## Getting Started
+Site institucional do escritório **Joel Lima Advocacia** (`OAB/PE 57.976`), especializado em **Direito Previdenciário e Direito Civil**, com sede em Floresta-PE e atendimento consultivo digital.
 
-First, run the development server:
+## Stack Principal
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Next.js (App Router)** + **React** + **TypeScript**
+- **Tailwind CSS v4** + `@tailwindcss/typography`
+- **Validação e Segurança**: Server Actions com Zod, Honeypot anti-bot, Rate Limit por IP, pré-triagem de WhatsApp no servidor (sem expor link `wa.me` estático a scrapers) e headers HTTP de segurança
+- **Qualidade e CI**: ESLint, Prettier, Husky + `lint-staged`, Vitest e GitHub Actions
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuração Local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. (Opcional) Copie `.env.example` para `.env.local` e preencha `RESEND_API_KEY` para ativar o disparo real de e-mails pelo Resend:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts Disponíveis
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Servidor de desenvolvimento (`http://localhost:3000`)
+- `npm run typecheck` — Verificação estrita de tipos TypeScript
+- `npm run lint` — Verificação de código com ESLint
+- `npm run format` / `npm run format:check` — Formatação e verificação com Prettier
+- `npm run build` — Build otimizado de produção
+- `npm run start` — Servidor de produção
+- `npm test` — Executa o build de produção e a suíte completa de testes (unitários e smoke HTTP) com Vitest

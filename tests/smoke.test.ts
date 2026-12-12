@@ -74,17 +74,52 @@ describe("Smoke test de produção", () => {
     await stopServer(server);
   });
 
-  it('retorna 200 na página inicial e exibe "Joel Lima Advocacia"', async () => {
+  it('retorna 200 na página inicial, exibe "Joel Lima Advocacia", OAB e protege o link cru de WhatsApp', async () => {
     const response = await fetch(`${baseUrl}/`);
     const html = await response.text();
 
     expect(response.status).toBe(200);
     expect(html).toContain("Joel Lima Advocacia");
+    expect(html).toContain("OAB/PE 57.976");
+    expect(html).toContain('id="areas-de-atuacao"');
+    expect(html).not.toContain("wa.me/5587999615807");
+    expect(html).not.toContain("(87) 9 9961-5807");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("x-frame-options")).toBe("DENY");
   });
 
-  it("retorna 404 para um endereço que não existe", async () => {
+  it("renderiza todas as páginas internas com status 200 e metadados próprios", async () => {
+    const routes = [
+      { path: "/quem-somos", expectedTitle: "Quem Somos" },
+      { path: "/contato", expectedTitle: "Canais de Atendimento" },
+      { path: "/blog", expectedTitle: "Blog e Artigos Jurídicos" },
+      { path: "/blog/revisao-da-vida-toda-2026", expectedTitle: "Revisão da Vida Toda" },
+      { path: "/politica-de-privacidade", expectedTitle: "Política de Privacidade" },
+    ];
+
+    for (const route of routes) {
+      const res = await fetch(`${baseUrl}${route.path}`);
+      const html = await res.text();
+      expect(res.status).toBe(200);
+      expect(html).toContain(route.expectedTitle);
+    }
+  });
+
+  it("inclui todas as rotas e artigos no sitemap.xml", async () => {
+    const response = await fetch(`${baseUrl}/sitemap.xml`);
+    const xml = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(xml).toContain("/quem-somos");
+    expect(xml).toContain("/blog/revisao-da-vida-toda-2026");
+    expect(xml).toContain("/politica-de-privacidade");
+  });
+
+  it("retorna 404 personalizado para um endereço que não existe", async () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe-404`);
+    const html = await response.text();
 
     expect(response.status).toBe(404);
+    expect(html).toContain("Página não encontrada");
   });
 });
