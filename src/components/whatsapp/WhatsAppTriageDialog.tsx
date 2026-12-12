@@ -5,6 +5,12 @@ import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { MessageCircle, X, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { startWhatsAppTriage, type WhatsAppTriageState } from "@/app/actions/sendEmail";
+import {
+  FORM_INPUT_CLASS,
+  FormFieldError,
+  FormFieldLabel,
+  HoneypotField,
+} from "@/components/form/FormField";
 import { SITE_DATA } from "@/content/siteData";
 import type { TriageArea } from "@/components/whatsapp/WhatsAppTriageContext";
 
@@ -91,24 +97,12 @@ export function WhatsAppTriageDialog({
             </div>
           ) : (
             <form action={formAction} className="space-y-4">
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="wa-website">Não preencha este campo</label>
-                <input
-                  id="wa-website"
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
+              <HoneypotField id="wa-website" />
 
               <div className="space-y-1.5">
-                <label
-                  htmlFor="wa-name"
-                  className="text-xs font-bold text-gray-700 uppercase tracking-wider block"
-                >
+                <FormFieldLabel htmlFor="wa-name" size="sm">
                   Seu Nome
-                </label>
+                </FormFieldLabel>
                 <input
                   id="wa-name"
                   name="name"
@@ -118,53 +112,41 @@ export function WhatsAppTriageDialog({
                   autoComplete="name"
                   placeholder="Ex: Maria Oliveira"
                   aria-invalid={Boolean(state.errors?.name)}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm"
+                  className={`${FORM_INPUT_CLASS} text-sm`}
                 />
-                {state.errors?.name?.[0] && (
-                  <p className="text-xs text-red-600 font-medium">{state.errors.name[0]}</p>
-                )}
+                <FormFieldError error={state.errors?.name} />
               </div>
 
               <div className="space-y-1.5">
-                <label
-                  htmlFor="wa-area"
-                  className="text-xs font-bold text-gray-700 uppercase tracking-wider block"
-                >
+                <FormFieldLabel htmlFor="wa-area" size="sm">
                   Área da Dúvida
-                </label>
+                </FormFieldLabel>
                 <select
                   id="wa-area"
                   name="area"
                   defaultValue={defaultArea}
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm"
+                  className={`${FORM_INPUT_CLASS} text-sm`}
                 >
                   <option value="Direito Previdenciário">Direito Previdenciário (INSS)</option>
                   <option value="Direito Civil">Direito Civil</option>
                   <option value="Outra demanda">Outra demanda jurídica</option>
                 </select>
-                {state.errors?.area?.[0] && (
-                  <p className="text-xs text-red-600 font-medium">{state.errors.area[0]}</p>
-                )}
+                <FormFieldError error={state.errors?.area} />
               </div>
 
               <div className="space-y-1.5">
-                <label
-                  htmlFor="wa-summary"
-                  className="text-xs font-bold text-gray-700 uppercase tracking-wider block"
-                >
+                <FormFieldLabel htmlFor="wa-summary" size="sm">
                   Breve Resumo <span className="text-gray-400 font-normal">(opcional)</span>
-                </label>
+                </FormFieldLabel>
                 <textarea
                   id="wa-summary"
                   name="summary"
                   rows={2}
                   maxLength={500}
                   placeholder="Ex: Dúvida sobre aposentadoria ou revisão..."
-                  className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm resize-none"
+                  className={`${FORM_INPUT_CLASS} text-sm resize-none`}
                 />
-                {state.errors?.summary?.[0] && (
-                  <p className="text-xs text-red-600 font-medium">{state.errors.summary[0]}</p>
-                )}
+                <FormFieldError error={state.errors?.summary} />
               </div>
 
               {state.message && !state.success && (

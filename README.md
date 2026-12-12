@@ -2,27 +2,31 @@
 
 Site institucional do escritório **Joel Lima Advocacia** (`OAB/PE 57.976`), especializado em **Direito Previdenciário e Direito Civil**, com sede em Floresta-PE e atendimento consultivo digital.
 
-## Stack Principal
+O projeto resolve a presença digital do escritório unindo apresentação institucional, artigos informativos em MDX, vídeos educativos sob demanda (sem cookies de terceiros no carregamento inicial) e canais de atendimento protegidos contra coleta de dados e spam.
 
-- **Next.js (App Router)** + **React** + **TypeScript**
-- **Tailwind CSS v4** + `@tailwindcss/typography`
-- **Validação e Segurança**: Server Actions com Zod, Honeypot anti-bot, Rate Limit por IP, pré-triagem de WhatsApp no servidor (sem expor link `wa.me` estático a scrapers) e headers HTTP de segurança
-- **Qualidade e CI**: ESLint, Prettier, Husky + `lint-staged`, Vitest e GitHub Actions
+## Execução Rápida
 
-## Configuração Local
+```bash
+npm install
+cp .env.example .env.local   # opcional para habilitar envio real via Resend
+npm run dev                  # http://localhost:3000
+```
 
-1. Instale as dependências:
-   ```bash
-   npm install
-   ```
-2. (Opcional) Copie `.env.example` para `.env.local` e preencha `RESEND_API_KEY` para ativar o disparo real de e-mails pelo Resend:
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
+## Variáveis de Ambiente (`.env.example`)
+
+| Variável             | Obrigatória | Finalidade                                                                 |
+| :------------------- | :---------: | :------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     |  Produção   | Chave da API do [Resend](https://resend.com) para envio real do formulário |
+| `CONTACT_TO_EMAIL`   |     Não     | E-mail de destino dos contatos (padrão em `SITE_DATA.contacts.email`)      |
+| `CONTACT_FROM_EMAIL` |  Produção   | Remetente verificado no domínio do Resend                                  |
+| `WHATSAPP_NUMBER`    |     Não     | Número E.164 usado apenas no servidor após pré-triagem anti-bot            |
+
+## Como Publicar um Novo Artigo no Blog
+
+1. Crie um arquivo `.mdx` em `src/content/blog/meu-novo-artigo.mdx`.
+2. Adicione o frontmatter (`title`, `excerpt`, `date`, `publishedAt`, `readTime`, `category`) seguindo os exemplos existentes na pasta.
+3. Escreva o conteúdo em Markdown padrão (sem promessas de resultado, conforme o Provimento nº 205/2021 da OAB).
+4. Valide com `npm run format:check && npm run lint && npm test` — o sitemap e a geração estática incluem o artigo automaticamente.
 
 ## Scripts Disponíveis
 
@@ -30,6 +34,8 @@ Site institucional do escritório **Joel Lima Advocacia** (`OAB/PE 57.976`), esp
 - `npm run typecheck` — Verificação estrita de tipos TypeScript
 - `npm run lint` — Verificação de código com ESLint
 - `npm run format` / `npm run format:check` — Formatação e verificação com Prettier
-- `npm run build` — Build otimizado de produção
-- `npm run start` — Servidor de produção
-- `npm test` — Executa o build de produção e a suíte completa de testes (unitários e smoke HTTP) com Vitest
+- `npm run knip` — Auditoria de código morto, exports e dependências não usadas
+- `npm run build` / `npm run start` — Build e servidor de produção
+- `npm run analyze` — Analisador de tamanho de bundles (`@next/bundle-analyzer`)
+- `npm test` — Build de produção + suíte unitária e smoke HTTP (Vitest)
+- `npm run test:e2e` — Testes E2E e acessibilidade WCAG (`Playwright` + `axe-core`)

@@ -82,8 +82,11 @@ describe("Smoke test de produção", () => {
     expect(html).toContain("Joel Lima Advocacia");
     expect(html).toContain("OAB/PE 57.976");
     expect(html).toContain('id="areas-de-atuacao"');
+    expect(html).toContain("Publicações");
+    expect(html).toContain("/images/icon-joel.ico");
     expect(html).not.toContain("wa.me/5587999615807");
     expect(html).not.toContain("(87) 9 9961-5807");
+    expect(response.headers.get("content-security-policy")).toContain("default-src 'self'");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
     expect(response.headers.get("x-frame-options")).toBe("DENY");
   });

@@ -21,6 +21,7 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 
 ## Convenções e Padrões
 
+- **Escopo estrito para agentes**: Não faça refatorações fora dos arquivos solicitados e não altere contratos de Server Actions, rotas ou dados públicos sem autorização explícita.
 - **Identidade visual**: Manter a paleta sóbria e corporativa do escritório (tons de verde e azul definidos nos tokens de tema em `src/app/globals.css`). Evitar cores fora da identidade institucional (como tons de roxo).
 - **Conteúdo centralizado**: Manter informações institucionais, contatos, links e textos editoriais nos módulos de `src/content/` em vez de duplicá-los em componentes.
 - **Server Components e Performance**:
@@ -51,6 +52,8 @@ A proposta do projeto é combinar **alta performance**, **estética sóbria e in
 - `npm run start` — Execução em modo de produção.
 - `npm test` — Executa o build de produção e os testes automatizados com Vitest (`vitest.config.mts` e `tests/`), iniciando e encerrando o servidor automaticamente.
 - `npm run test:e2e` — Executa os testes E2E e de acessibilidade (`Playwright` + `@axe-core/playwright` em `tests/e2e/`).
+- `npm run knip` — Detecta arquivos, exports e dependências sem uso no projeto.
+- `npm run analyze` — Gera mapa visual dos bundles com `@next/bundle-analyzer`.
 
 Antes de concluir alterações de código, valide com `npm run format:check`, `npm run lint` e `npm test` (ou `npm run build`).
 

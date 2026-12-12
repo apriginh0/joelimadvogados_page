@@ -1,6 +1,7 @@
 import PuzzleHero from "@/components/PuzzleHero";
 import Navbar from "@/components/Navbar";
 import PracticeAreas from "@/components/PracticeAreas";
+import LatestArticles from "@/components/LatestArticles";
 import InstagramHighlights from "@/components/InstagramHighlights";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
@@ -131,6 +132,9 @@ export default function Home() {
 
       {/* 5. Destaques do Instagram (Reels oficiais) */}
       <InstagramHighlights />
+
+      {/* 6. Artigos e Informativos */}
+      <LatestArticles />
 
       <Footer />
     </main>
